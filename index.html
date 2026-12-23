@@ -2692,7 +2692,10 @@ let S,canal,auto=false,relogio,suspense,ocupado=false,presentes=new Set();
 const novoCod=m=>Array.from({length:4},()=>ALFA[sorte(ALFA.length)]).join('')+MODOS[m].sufixo;
 const novo=()=>({v:1,cod:novoCod('natal'),col:false,lim:2,rod:16,rodAuto:true,fila:[],seg:6,voz:true,som:true,site:'',nomes:Array(MAX).fill(''),ids:Array(MAX).fill(''),mao:Array(MAX).fill(false),desde:Array(MAX).fill(1),fase:'sala',r:1,d:[],w:[],pz:0,seq:0});
 const M=()=>MODOS[modoDe(S.cod)];
-function atualiza(s){s.col??=false;s.fila??=[];s.rodAuto??=s.rod===16;delete s.um;s.nomes=Array.from({length:MAX},(_,i)=>s.fase==='sala'&&/^Convidado \d+$/.test(s.nomes[i])?'':s.nomes[i]||'');s.ids??=Array(MAX).fill('');s.mao??=s.nomes.map(n=>!!n);s.desde??=Array(MAX).fill(1);return s}
+function atualiza(s){
+ /* partida salva pela versão antiga, com nomes de exemplo: volta para a sala, sem os exemplos */
+ if(!s.ids&&s.nomes.some(n=>/^Convidado \d+$/.test(n)))Object.assign(s,{nomes:s.nomes.map(n=>/^Convidado \d+$/.test(n)?'':n),fase:'sala',r:1,d:[],w:[],pz:0,rod:16,rodAuto:true,fila:[]});
+ s.col??=false;s.fila??=[];s.rodAuto??=s.rod===16;delete s.um;s.nomes=Array.from({length:MAX},(_,i)=>s.nomes[i]||'');s.ids??=Array(MAX).fill('');s.mao??=s.nomes.map(n=>!!n);s.desde??=Array(MAX).fill(1);return s}
 function contaRodadas(){if(S.rodAuto)S.rod=Math.max(S.r,jogando().length,1)}
 const nome=i=>S.nomes[i]?.trim()||'Cartela '+(i+1);
 const ganhos=i=>S.w.reduce((a,w)=>a+(w.p===i?w.g:0),0);
