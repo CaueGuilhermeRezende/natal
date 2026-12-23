@@ -112,6 +112,7 @@ input[type=range]{accent-color:var(--ouro);width:min(140px,30vw);height:44px}
 .turma{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8) calc(var(--u)*1.3);margin-top:calc(var(--u)*2.6);justify-content:center}
 .turma span{display:flex;align-items:center;gap:.4em;font-size:max(15px,calc(var(--u)*1.6));font-weight:700;color:var(--musgo)}
 .turma i{width:.75em;height:.8em;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#04150f;box-shadow:inset 0 0 0 2px #ffffff30}
+.turma p{color:var(--musgo);font-size:max(17px,calc(var(--u)*1.8))}.turma .chega{animation:chega .7s cubic-bezier(.2,1.7,.4,1)}@keyframes chega{0%{opacity:0;transform:scale(.3)}}
 .turma .on{color:var(--neve)}.turma .on i{background:var(--c);box-shadow:0 0 .8em var(--c)}
 .convite{display:grid;gap:calc(var(--u)*1.2);justify-items:center;text-align:center}
 .convite #convQr{display:grid;gap:calc(var(--u)*1.4);justify-items:center;width:100%}
@@ -153,6 +154,7 @@ input[type=range]{accent-color:var(--ouro);width:min(140px,30vw);height:44px}
       <div class="convite">
         <div id="convQr"></div>
         <div class="linha"><button class="forte" id="comecar">Começar o bingo</button><button data-abre="ajustes">Ajustes</button><button class="tc">Tela cheia</button></div>
+        <p class="cod" id="faltaGente"></p>
       </div>
     </section>
   </div>
@@ -205,7 +207,7 @@ dialog h3{font-size:20px;margin-top:22px}
   </div>
   <p class="tempo" id="tempo"></p>
   <h3>Quem vai jogar</h3>
-  <p class="dica">Até 20 pessoas. O número é o da cartela; campo em branco fica fora do sorteio.</p>
+  <p class="dica">Cada pessoa coloca o próprio nome no celular e aparece aqui, até 20. Digite só quem vai jogar no papel. Para tirar alguém, apague o nome.</p>
   <div class="nomes" id="nomes"></div>
   <h3>Endereço do site</h3>
   <div class="campos"><label>Link que vai no QR code<input id="aSite" type="url" placeholder="https://seu-usuario.github.io/natal"></label></div>
@@ -221,8 +223,8 @@ dialog h3{font-size:20px;margin-top:22px}
 .cel{max-width:480px;margin:0 auto;padding:14px 14px 110px;display:grid;gap:14px}
 .cel .logo{width:min(300px,76vw);margin:0 auto}
 .cel h2{font:800 28px/1.08 var(--marca);text-align:center;text-wrap:balance}
-.quem{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quem button{min-height:56px;background:#0f4632;overflow-wrap:anywhere;line-height:1.15}
-.cel form{display:grid;gap:12px}.cel form label{display:grid;gap:4px;font-weight:700}
+.cel form{display:grid;gap:12px}.cel form button{min-height:56px;font-size:20px}#cErro{font-weight:700;color:var(--ouro);min-height:1.4em}#cSem{border-top:1px solid #ffffff30;padding-top:16px;margin-top:6px}
+.cel form label{display:grid;gap:4px;font-weight:700}
 .eu{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .eu b{font:800 25px/1.05 var(--marca);overflow-wrap:anywhere}.eu span{color:var(--musgo);display:block;font-size:16px}
 .placa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#0f4632;border-radius:18px;padding:12px 14px;min-height:84px}
@@ -249,17 +251,23 @@ dialog h3{font-size:20px;margin-top:22px}
 <main id="cel" hidden>
   <div class="cel" id="cEntrar">
     <div data-logo></div>
-    <div id="cNomes" hidden><h2 style="margin-bottom:14px">Quem é você?</h2><div class="quem" id="quem"></div></div>
-    <form id="cForm" hidden>
-      <h2>Pegue sua cartela</h2>
-      <label>Código que está no telão<input id="cCod" autocapitalize="characters" autocomplete="off" maxlength="6" required></label>
-      <label>Número da sua cartela<input id="cNum" type="number" min="1" max="20" inputmode="numeric" required></label>
+    <form id="cForm">
+      <h2>Qual é o seu nome?</h2>
+      <label id="lCod">Código que está no telão<input id="cCod" autocapitalize="characters" autocomplete="off" maxlength="6"></label>
+      <label>Seu nome<input id="cQuem" autocomplete="given-name" autocapitalize="words" maxlength="22" enterkeyhint="go" placeholder="Como vai aparecer no telão"></label>
       <p id="cErro" role="alert"></p>
-      <button class="forte">Ver minha cartela</button>
+      <button class="forte" id="cVai">Entrar no bingo</button>
+      <button type="button" id="cSouEu" hidden>Sou eu mesmo, troquei de celular</button>
+      <button type="button" id="cVolta" hidden>Voltar para a cartela</button>
+    </form>
+    <form id="cSem" hidden>
+      <p>Sem ligação dá para jogar também. Peça ao dono da casa para digitar seu nome em Ajustes e use o número da cartela que aparecer lá.</p>
+      <label>Número da sua cartela<input id="cNum" type="number" min="1" max="20" inputmode="numeric"></label>
+      <button>Jogar sem ligação</button>
     </form>
   </div>
   <div class="cel" id="cJogo" hidden>
-    <div class="eu"><div><b id="cNome"></b><span id="cSub"></span></div><button id="cTroca">Trocar</button></div>
+    <div class="eu"><div><b id="cNome"></b><span id="cSub"></span></div><button id="cTroca">Mudar nome</button></div>
     <div class="placa" id="placa" aria-live="polite"></div>
     <div class="passo" id="passo"><button id="rMenos" aria-label="Rodada anterior">−</button><b id="rTxt" style="font-size:20px"></b><button id="rMais" aria-label="Próxima rodada">+</button></div>
     <div class="cart" id="cart"></div>
@@ -2650,8 +2658,9 @@ let gotas=[],festaRAF;function festa(n=190,s=6500){if(calmo)return;const c=$('fe
   if(vivos)festaRAF=requestAnimationFrame(q);else x.clearRect(0,0,c.width,c.height)})(ant)}
 
 /* ---------- ligação telão <-> celular ----------
-   Usa servidores públicos de mensagens (MQTT), sem cadastro. Vão só números: nada de nomes.
-   Se nenhum responder, o bingo segue: as cartelas não dependem disto. */
+   Usa servidores públicos de mensagens (MQTT), sem cadastro. Tudo vai cifrado (AES-GCM) com uma chave
+   tirada do código do jogo, porque os nomes passam por aqui. O endereço também sai do código, sem revelá-lo.
+   Se nenhum servidor responder, o bingo segue: as cartelas não dependem disto. */
 const SERVIDORES=self.BINGO_SERVIDORES||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 class Mensageiro{
  constructor(url,ouve,receber){Object.assign(this,{url,ouve,receber,ok:false,espera:2000});this.liga()}
@@ -2660,45 +2669,64 @@ class Mensageiro{
   w.onmessage=e=>{const n=new Uint8Array(e.data),j=new Uint8Array(buf.length+n.length);j.set(buf);j.set(n,buf.length);buf=j;
    for(;;){if(buf.length<2)return;let l=0,m=1,i=1,b;do{if(i>=buf.length)return;b=buf[i++];l+=(b&127)*m;m*=128}while(b&128);if(buf.length<i+l)return;const t=buf[0],c=buf.slice(i,i+l);buf=buf.slice(i+l);
     if(t>>4===2&&c[1]===0){this.ok=true;this.espera=2000;this.ouve.forEach((o,k)=>w.send(this.pac(0x82,[0,k+1,...this.txt(o),0])));clearInterval(this.p);this.p=setInterval(()=>w.readyState===1&&w.send(new Uint8Array([0xC0,0])),25000);this.aoLigar?.()}
-    else if(t>>4===3){const a=c[0]<<8|c[1],top=new TextDecoder().decode(c.slice(2,2+a));let o;try{o=JSON.parse(new TextDecoder().decode(c.slice(2+a)))}catch{continue}this.receber(top,o)}}};
+    else if(t>>4===3){const a=c[0]<<8|c[1],top=new TextDecoder().decode(c.slice(2,2+a));this.receber(top,c.slice(2+a))}}};
   w.onclose=()=>{this.ok=false;clearInterval(this.p);if(!this.fim)setTimeout(()=>this.liga(),this.espera=Math.min(20000,this.espera*1.6))}}
  txt(s){const b=new TextEncoder().encode(s);return[b.length>>8,b.length&255,...b]}
  pac(t,c){const l=[];let n=c.length;do{let b=n%128;n=n>>7;if(n)b|=128;l.push(b)}while(n);return new Uint8Array([t,...l,...c])}
- manda(t,o,guarda){if(this.ok&&this.w.readyState===1)this.w.send(this.pac(guarda?0x31:0x30,[...this.txt(t),...new TextEncoder().encode(JSON.stringify(o))]))}
+ manda(t,bytes,guarda){if(this.ok&&this.w.readyState===1)this.w.send(this.pac(guarda?0x31:0x30,[...this.txt(t),...bytes]))}
  para(){this.fim=true;this.w?.close()}}
+async function segredo(cod){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(cod),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('natal-guilhermes-house'),iterations:150000},k,384));
+ return{sala:[...b.slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join(''),chave:await crypto.subtle.importKey('raw',b.slice(16),'AES-GCM',false,['encrypt','decrypt'])}}
 class Canal{
- constructor(cod,ouve,receber,aoLigar){this.b=`natal-ngh/${cod}/`;const r=(t,o)=>t.startsWith(this.b)&&o&&typeof o==='object'&&receber(t.slice(this.b.length),o);
-  this.m=emQuadro?[]:SERVIDORES.map(u=>{const x=new Mensageiro(u,ouve.map(o=>this.b+o),r);x.aoLigar=aoLigar;return x});
-  try{this.bc=new BroadcastChannel('natal-ngh');this.bc.onmessage=e=>e.data?.t&&ouve.some(o=>this.b+o===e.data.t)&&r(e.data.t,e.data.o)}catch{}}
- manda(t,o,g){this.m.forEach(x=>x.manda(this.b+t,o,g));try{this.bc?.postMessage({t:this.b+t,o})}catch{}}
- para(){this.m.forEach(x=>x.para());this.bc?.close()}}
+ constructor(cod,ouve,receber,aoLigar){Object.assign(this,{cod,m:[]});const ok=(t,o)=>o&&typeof o==='object'&&!this.fim&&receber(t,o);
+  try{this.bc=new BroadcastChannel('natal-ngh');this.bc.onmessage=e=>e.data?.c===cod&&ouve.includes(e.data.t)&&ok(e.data.t,e.data.o)}catch{}
+  if(!emQuadro&&self.crypto?.subtle)segredo(cod).then(x=>{if(this.fim)return;this.x=x;this.b=`natal-ngh/${x.sala}/`;
+   const r=async(t,by)=>{if(by.length<29||!t.startsWith(this.b))return;let o;try{o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:by.slice(0,12)},x.chave,by.slice(12))))}catch{return}ok(t.slice(this.b.length),o)};
+   this.m=SERVIDORES.map(u=>{const m=new Mensageiro(u,ouve.map(o=>this.b+o),r);m.aoLigar=aoLigar;return m})})}
+ async manda(t,o,g){try{this.bc?.postMessage({c:this.cod,t,o})}catch{}if(!this.x||!this.m.some(m=>m.ok))return;
+  const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},this.x.chave,new TextEncoder().encode(JSON.stringify(o)))),by=new Uint8Array(12+c.length);by.set(iv);by.set(c,12);if(!this.fim)this.m.forEach(m=>m.manda(this.b+t,by,g))}
+ para(){this.fim=true;this.m.forEach(x=>x.para());this.bc?.close()}}
 
 /* ================= TELÃO ================= */
 let S,canal,auto=false,relogio,suspense,ocupado=false,presentes=new Set();
 const novoCod=m=>Array.from({length:4},()=>ALFA[sorte(ALFA.length)]).join('')+MODOS[m].sufixo;
-const novo=()=>({v:1,cod:novoCod('natal'),col:false,lim:2,rod:16,rodAuto:true,fila:[],seg:6,voz:true,som:true,site:'',nomes:Array.from({length:MAX},(_,i)=>i<16?'Convidado '+(i+1):''),fase:'sala',r:1,d:[],w:[],pz:0,seq:0});
+const novo=()=>({v:1,cod:novoCod('natal'),col:false,lim:2,rod:16,rodAuto:true,fila:[],seg:6,voz:true,som:true,site:'',nomes:Array(MAX).fill(''),ids:Array(MAX).fill(''),mao:Array(MAX).fill(false),desde:Array(MAX).fill(1),fase:'sala',r:1,d:[],w:[],pz:0,seq:0});
 const M=()=>MODOS[modoDe(S.cod)];
-function atualiza(s){s.col??=false;s.fila??=[];s.rodAuto??=s.rod===16;delete s.um;s.nomes=Array.from({length:MAX},(_,i)=>s.nomes[i]||'');return s}
+function atualiza(s){s.col??=false;s.fila??=[];s.rodAuto??=s.rod===16;delete s.um;s.nomes=Array.from({length:MAX},(_,i)=>s.fase==='sala'&&/^Convidado \d+$/.test(s.nomes[i])?'':s.nomes[i]||'');s.ids??=Array(MAX).fill('');s.mao??=s.nomes.map(n=>!!n);s.desde??=Array(MAX).fill(1);return s}
 function contaRodadas(){if(S.rodAuto)S.rod=Math.max(S.r,jogando().length,1)}
 const nome=i=>S.nomes[i]?.trim()||'Cartela '+(i+1);
 const ganhos=i=>S.w.reduce((a,w)=>a+(w.p===i?w.g:0),0);
 const jogando=()=>S.nomes.map((n,i)=>n.trim()?i:-1).filter(i=>i>=0);
 /* dois vencedores diferentes por rodada; se só sobrar uma pessoa abaixo do limite, ela fica com o que falta */
-function naDisputa(){const t=jogando(),ja=new Set(S.w.filter(w=>w.r===S.r).map(w=>w.p)),a=S.lim?t.filter(i=>ganhos(i)<S.lim):t,b=a.filter(i=>!ja.has(i));return b.length?b:a.length?a:t.filter(i=>!ja.has(i))}
+function naDisputa(){const t=jogando().filter(i=>(S.desde[i]||1)<=S.r),ja=new Set(S.w.filter(w=>w.r===S.r).map(w=>w.p)),a=S.lim?t.filter(i=>ganhos(i)<S.lim):t,b=a.filter(i=>!ja.has(i));return b.length?b:a.length?a:t.filter(i=>!ja.has(i))}
 const enderecoAuto=()=>emQuadro||!/^https?:/.test(location.protocol)?'':location.origin+location.pathname;
-function convite(){const s=(S.site||enderecoAuto()).trim();if(!/^https?:\/\//.test(s))return'';const b=new TextEncoder().encode(S.nomes.map(n=>n.trim()).join('\n'));
- return s.split('#')[0]+'#j-'+S.cod+'-'+btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function qr(t){const q=qrcode(0,'L');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;return`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR code da cartela"><path fill="#fff" d="M0 0h${n+4}v${n+4}H0z"/><path fill="#062217" d="${d}"/></svg>`}
-const blocoQr=()=>{const c=convite();return(c?`<h2>Aponte a câmera e pegue sua cartela</h2><div class="qr">${qr(c)}</div>`:`<h2>Cartela no celular</h2><p class="semqr">O QR code aparece aqui quando o site estiver no ar. Se já estiver, cole o link em Ajustes.</p>`)+`<p class="cod">Código do jogo <b>${esc(S.cod)}</b></p>`};
+function convite(){const s=(S.site||enderecoAuto()).trim();return/^https?:\/\//.test(s)?s.split('#')[0]+'#j-'+S.cod:''}
+function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;return`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR code da cartela"><path fill="#fff" d="M0 0h${n+4}v${n+4}H0z"/><path fill="#062217" d="${d}"/></svg>`}
+const blocoQr=()=>{const c=convite();return(c?`<h2>Aponte a câmera e coloque seu nome</h2><div class="qr">${qr(c)}</div>`:`<h2>Cartela no celular</h2><p class="semqr">O QR code aparece aqui quando o site estiver no ar. Se já estiver, cole o link em Ajustes.</p>`)+`<p class="cod">Código do jogo <b>${esc(S.cod)}</b></p>`};
 
 function salvar(){S.seq++;gravar('ngh-telao',S);transmitir()}
-function transmitir(){canal?.manda('estado',{q:S.seq,h:Date.now(),f:S.fase,r:S.r,R:S.rod,d:S.d,z:S.pz,k:S.col?1:0,l:S.lim,w:S.w.map(w=>[w.r,w.z,w.p,w.g]),c:S.fase==='suspense'?quemBateu():[]},true)}
-function abrirCanal(){canal?.para();canal=new Canal(S.cod,['oi','bingo'],(t,o)=>{if(!inteiro(o.i,0,MAX-1))return;
-  if(t==='oi'){if(!presentes.has(o.i)){presentes.add(o.i);pintaTurma();transmitir()}}
-  if(t==='bingo'&&S.fase==='suspense'&&o.r===S.r&&quemBateu().includes(o.i))revelar()},()=>transmitir())}
+function transmitir(){canal?.manda('estado',{q:S.seq,h:Date.now(),f:S.fase,r:S.r,R:S.rod,d:S.d,z:S.pz,k:S.col?1:0,l:S.lim,w:S.w.map(w=>[w.r,w.z,w.p,w.g]),c:S.fase==='suspense'?quemBateu():[],n:jogando().map(i=>[i,S.nomes[i].trim(),S.ids[i],S.desde[i]||1])},true)}
+const normal=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const limpo=t=>String(t).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').replace(/\s+/g,' ').trim().slice(0,22);
+/* quem chega com a rodada andando joga a partir da próxima */
+const comeca=()=>S.fase==='sala'?1:S.fase==='jogo'&&!S.d.length&&!S.pz?S.r:S.r+1;
+function entrar(o){if(!/^[a-z0-9]{8,12}$/.test(o.id)||typeof o.nome!=='string')return;const n=limpo(o.nome);if(!n)return;const nega=e=>canal.manda('resp',{id:o.id,e});
+ let i=S.ids.indexOf(o.id);const igual=S.nomes.findIndex((x,k)=>k!==i&&x.trim()&&normal(x)===normal(n));
+ if(igual>=0){if(S.ids[igual]&&!o.troca)return nega('repetido');if(i>=0){if(S.w.some(w=>w.p===i))return nega('repetido');S.nomes[i]=S.ids[i]='';S.mao[i]=false}i=igual;S.ids[i]=o.id}
+ else if(i>=0){if(S.nomes[i]===n){transmitir();return}S.nomes[i]=n}
+ else{if(S.fase==='fim')return nega('fim');i=S.nomes.findIndex((x,k)=>!x.trim()&&!S.w.some(w=>w.p===k));if(i<0)return nega('cheio');S.nomes[i]=n;S.ids[i]=o.id;S.mao[i]=false;S.desde[i]=comeca()}
+ presentes.add(i);contaRodadas();salvar();if(S.som)sino(784,0,.12);pinta();chegouNome=i;if(S.fase==='sala')pintaTurma();
+ if($('ajustes').open){const c=$('n'+i);if(c&&c!==document.activeElement)c.value=S.nomes[i];$('aRod').value=S.rod;pintaTempo()}}
+let chegouNome=-1;
+/* código novo (outro tipo de cartela ou jogo novo): avisa no canal antigo para os celulares virem junto */
+function trocaCodigo(cod,jogoNovo){const v=canal;canal=null;S.cod=cod;if(v){v.manda('estado',{q:0,h:Date.now(),r:1,d:[],w:[],n:[],m:cod,z:jogoNovo?1:0},true);setTimeout(()=>v.para(),3000)}abrirCanal()}
+function abrirCanal(){canal?.para();canal=new Canal(S.cod,['entrar','oi','bingo'],(t,o)=>{if(t==='entrar')return entrar(o);const i=typeof o.id==='string'&&o.id?S.ids.indexOf(o.id):-1;
+  if(t==='oi'){if(i<0)transmitir();else if(!presentes.has(i)){presentes.add(i);if(S.fase==='sala')pintaTurma();transmitir()}}
+  if(t==='bingo'&&i>=0&&S.fase==='suspense'&&o.r===S.r&&quemBateu().includes(i))revelar()},()=>transmitir())}
 const quemBateu=()=>{const t=new Set(S.d);return naDisputa().filter(i=>!falta(cartela(S.cod,i,S.r),t,S.col).f.length)};
 
-function pintaTurma(){$('turma').innerHTML=jogando().map((i,k)=>`<span class="k${k%5} ${presentes.has(i)?'on':''}"><i></i>${esc(nome(i))}</span>`).join('')}
+function pintaTurma(){const q=jogando();$('turma').innerHTML=q.length?q.map((i,k)=>`<span class="k${k%5} ${presentes.has(i)?'on':''} ${i===chegouNome?'chega':''}"><i></i>${esc(nome(i))}</span>`).join(''):'<p>Quem entrar pelo celular aparece aqui.</p>';chegouNome=-1;
+ $('comecar').disabled=q.length<2;$('faltaGente').textContent=q.length<2?'O bingo começa com pelo menos 2 pessoas':`${q.length} pessoas na festa`}
 function montaVarais(){const m=modoDe(S.cod),A=M();$('varais').className=m;$('varais').dataset.m=m;
  $('varais').innerHTML=A.letras.map((l,c)=>{const n=A.por,h=t=>14+30*4*t*(1-t);let p='M0 6';for(let i=0;i<=20;i++)p+=` L${i*5} ${(h(i/20)*.72).toFixed(1)}`;
   return`<div class="varal k${corCol(m,c)}"><b>${l}</b><div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${p}" fill="none" stroke="#1c7a56" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>${Array.from({length:n},(_,i)=>{const t=(i+.5)/n;return`<span class="luz" data-n="${c*n+i+1}" style="left:${t*100}%;top:${(h(t)*.72+3).toFixed(1)}%">${c*n+i+1}</span>`}).join('')}</div></div>`}).join('')}
@@ -2746,59 +2774,77 @@ function verPlacar(){const q=jogando().map(i=>[i,ganhos(i)]).sort((a,b)=>b[1]-a[
 
 /* ajustes */
 function pintaAjustes(){const sala=S.fase==='sala';$('aModo').value=modoDe(S.cod);$('aCol').value=S.col?1:0;$('aLim').value=S.lim;$('aRod').value=S.rod;$('aVoz').checked=S.voz;$('aSom').checked=S.som;$('aSite').value=S.site||enderecoAuto();
- for(const i of['aModo','aCol'])$(i).disabled=!sala;$('refazer').hidden=sala;$('imprimir').hidden=emQuadro;pintaNomes();pintaTempo()}
+ for(const i of['aModo','aCol'])$(i).disabled=!sala;$('refazer').hidden=sala;$('imprimir').hidden=emQuadro;$('imprimir').disabled=!jogando().length;pintaNomes();pintaTempo()}
 function pintaNomes(){$('nomes').innerHTML=S.nomes.map((n,i)=>`<label><span>${i+1}</span><input id="n${i}" value="${esc(n)}" maxlength="22" autocomplete="off" placeholder="vazia" aria-label="Nome da cartela ${i+1}"></label>`).join('')}
-function pintaTempo(){const m=Math.round(S.rod*(M().bolas*S.seg+120)/60),g=S.rod*2,j=jogando().length;$('tempo').textContent=`${S.rod} rodadas entregam ${g} presentes para ${j} pessoas. A ${S.seg} segundos por bola, dá cerca de ${m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')}, com 2 minutos de pausa por rodada.${S.rodAuto?' O número de rodadas acompanha o de pessoas.':''}`}
+function pintaTempo(){const j=jogando().length,ex=S.rodAuto&&j<2,R=ex?16:S.rod,m=Math.round(R*(M().bolas*S.seg+120)/60),d=m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+ $('tempo').textContent=ex?`O número de rodadas acompanha o de pessoas. Com 16 pessoas são 16 rodadas e 32 presentes, cerca de ${d}.`:`${R} rodadas entregam ${R*2} presentes para ${j} pessoas. A ${S.seg} segundos por bola, dá cerca de ${d}, com 2 minutos de pausa por rodada.${S.rodAuto?' O número de rodadas acompanha o de pessoas.':''}`}
 function certeza(t,p,b,f){$('ceT').textContent=t;$('ceP').textContent=p;$('ceSim').textContent=b;$('ceSim').onclick=()=>{$('certeza').close();f()};$('certeza').showModal()}
 function telao(d){S=d?.S?.v===1?d.S:ler('ngh-telao',null);S=S?.v===1?atualiza(S):novo();if(S.fase==='empate')S.fase='suspense';gravar('ngh-telao',S);
  $('telao').hidden=false;abrirCanal();pinta();if(S.fase==='suspense')abreSuspense();if(S.fase==='ganhou')anuncia();
  setInterval(transmitir,4000);
- $('comecar').onclick=()=>{audio();if(jogando().length<2){$('ajustes').showModal();return}S.fase='jogo';salvar();pinta();falar('Feliz Natal! Valendo a rodada 1.')};
+ $('comecar').onclick=()=>{audio();if(jogando().length<2)return;contaRodadas();S.fase='jogo';salvar();pinta();falar('Feliz Natal! Valendo a rodada 1.')};
  $('acao').onclick=acao;$('auto').onclick=()=>{audio();auto=!auto;pinta();auto?agenda(600):clearTimeout(relogio)};
  $('ritmo').oninput=e=>{S.seg=+e.target.value;$('ritmoV').textContent=S.seg+' s';gravar('ngh-telao',S);agenda()};
  $('verPlacar').onclick=verPlacar;$('verQr').onclick=()=>{$('dqrC').innerHTML=blocoQr().replace(/<h2>.*?<\/h2>/,'');$('dqr').showModal()};
  document.querySelectorAll('.tc').forEach(b=>b.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{}));
  document.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{pintaAjustes();$('ajustes').showModal()});
  const muda=()=>{salvar();pinta();pintaTempo()};
- $('aModo').onchange=e=>{S.cod=S.cod.slice(0,-1)+MODOS[e.target.value].sufixo;abrirCanal();muda()};$('aCol').onchange=e=>{S.col=e.target.value==='1';muda()};$('aLim').onchange=e=>{S.lim=+e.target.value;muda()};
+ $('aModo').onchange=e=>{trocaCodigo(S.cod.slice(0,-1)+MODOS[e.target.value].sufixo);muda()};$('aCol').onchange=e=>{S.col=e.target.value==='1';muda()};$('aLim').onchange=e=>{S.lim=+e.target.value;muda()};
  $('aRod').onchange=e=>{S.rod=Math.max(S.r,Math.min(40,Math.round(+e.target.value)||16));S.rodAuto=S.rod===jogando().length;e.target.value=S.rod;muda()};$('aVoz').onchange=e=>{S.voz=e.target.checked;muda()};$('aSom').onchange=e=>{S.som=e.target.checked;audio();muda()};
- $('aSite').onchange=e=>{S.site=e.target.value.trim();muda()};$('nomes').oninput=e=>{S.nomes[+e.target.id.slice(1)]=e.target.value;contaRodadas();$('aRod').value=S.rod;muda()};
+ $('aSite').onchange=e=>{S.site=e.target.value.trim();muda()};$('nomes').oninput=e=>{const i=+e.target.id.slice(1),v=e.target.value,tinha=!!S.nomes[i].trim();S.nomes[i]=v;if(!v.trim()){S.ids[i]='';S.mao[i]=false;presentes.delete(i)}else{if(!tinha)S.desde[i]=comeca();S.mao[i]=!S.ids[i]}contaRodadas();$('aRod').value=S.rod;muda()};
  $('refazer').onclick=()=>certeza('Refazer a rodada '+S.r+'?','As bolas e os ganhadores desta rodada são apagados. As cartelas continuam as mesmas.','Refazer rodada',()=>{clearTimeout(suspense);clearTimeout(relogio);auto=false;S.w=S.w.filter(w=>w.r!==S.r);S.d=[];S.pz=0;S.fila=[];S.fase='jogo';$('anuncio').hidden=true;$('ajustes').close();salvar();pinta()});
- $('zerar').onclick=()=>certeza('Começar tudo de novo?','O placar é apagado e o código muda: todo mundo precisa ler o QR code outra vez. Nomes e ajustes ficam.','Começar de novo',()=>{clearTimeout(suspense);clearTimeout(relogio);auto=false;presentes.clear();Object.assign(S,{cod:novoCod(modoDe(S.cod)),fase:'sala',r:1,d:[],w:[],pz:0,fila:[]});contaRodadas();$('anuncio').hidden=true;$('ajustes').close();abrirCanal();salvar();pinta()});
- $('imprimir').onclick=()=>{const A=M(),C=A.C;$('papel').innerHTML=jogando().map(i=>`<section class="folha ${S.rod>16?'cinco':''}"><h2>${esc(nome(i))}, cartela ${i+1}</h2>${Array.from({length:S.rod},(_,k)=>{const g=cartela(S.cod,i,k+1);return`<div class="${C===3?'g':''}"><h3>Rodada ${k+1}</h3><table><tr>${A.letras.map(l=>`<th>${l}</th>`).join('')}</tr>${Array.from({length:C},(_,r)=>`<tr>${g.slice(r*C,r*C+C).map(n=>`<td>${n||'★'}</td>`).join('')}</tr>`).join('')}</table></div>`}).join('')}</section>`).join('');print()};
+ $('zerar').onclick=()=>certeza('Começar tudo de novo?','O placar e os nomes de quem entrou pelo celular são apagados, e o código muda. Quem estiver com a cartela aberta só confirma o nome. Cartelas já impressas deixam de valer.','Começar de novo',()=>{clearTimeout(suspense);clearTimeout(relogio);auto=false;presentes.clear();S.nomes=S.nomes.map((n,i)=>S.mao[i]?n:'');S.ids.fill('');S.desde.fill(1);Object.assign(S,{fase:'sala',r:1,d:[],w:[],pz:0,fila:[]});contaRodadas();$('anuncio').hidden=true;$('ajustes').close();trocaCodigo(novoCod(modoDe(S.cod)),true);salvar();pinta()});
+ $('imprimir').onclick=()=>{const A=M(),C=A.C,R=Math.max(MAX,S.rod);$('papel').innerHTML=jogando().map(i=>`<section class="folha cinco"><h2>${esc(nome(i))}, cartela ${i+1}</h2>${Array.from({length:R},(_,k)=>{const g=cartela(S.cod,i,k+1);return`<div class="${C===3?'g':''}"><h3>Rodada ${k+1}</h3><table><tr>${A.letras.map(l=>`<th>${l}</th>`).join('')}</tr>${Array.from({length:C},(_,r)=>`<tr>${g.slice(r*C,r*C+C).map(n=>`<td>${n||'★'}</td>`).join('')}</tr>`).join('')}</table></div>`}).join('')}</section>`).join('');print()};
  addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();if(e.repeat)return;S.fase==='sala'?$('comecar').click():acao()}else if(e.key==='a'||e.key==='A')S.fase!=='sala'&&$('auto').click();else if(e.key==='f'||e.key==='F')document.querySelector('.tc').click()});
  acordado()}
 async function acordado(){const p=async()=>{try{await navigator.wakeLock?.request('screen')}catch{}};p();document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&p())}
 
 /* ================= CELULAR ================= */
-let P,E=null,vistoEm=0,ultW='',gritou='';
-function celular(h){$('cel').hidden=false;const m=/^#j-([A-Z2-9]{4}[NH])-([\w-]*)$/.exec(h||'');P=ler('ngh-cel',null);
- if(m){let nomes=[];try{nomes=new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split('\n').slice(0,60)}catch{}
-  if(P?.cod===m[1])P.nomes=nomes;else P={cod:m[1],nomes,i:null,r:1,marca:{},auto:false};gravar('ngh-cel',P)}
- if(P?.cod&&P.i!=null)entra();else escolhe();
- $('cForm').onsubmit=e=>{e.preventDefault();const c=$('cCod').value.trim().toUpperCase(),n=Math.round(+$('cNum').value);if(!/^[A-Z2-9]{4}[NH]$/.test(c)){$('cErro').textContent='Confira o código: são 5 letras ou números, no telão.';return}
-  if(!inteiro(n,1,MAX)){$('cErro').textContent='O número da cartela vai de 1 a 20.';return}if(P?.cod!==c)P={cod:c,nomes:[],i:n-1,r:1,marca:{},auto:false};else{P.i=n-1;P.marca={}}gravar('ngh-cel',P);entra()};
- $('cTroca').onclick=()=>{canal?.para();canal=null;E=null;escolhe()};
- $('rMenos').onclick=()=>{P.r=Math.max(1,P.r-1);gravar('ngh-cel',P);pintaCel()};$('rMais').onclick=()=>{P.r=Math.min(40,P.r+1);gravar('ngh-cel',P);pintaCel()};
- $('cAuto').onchange=e=>{P.auto=e.target.checked;gravar('ngh-cel',P);pintaCel()};$('cBingo').onclick=gritar;$('gritoF').onclick=()=>$('gritei').hidden=true;
- setInterval(()=>{canal?.manda('oi',{i:P.i});if(vistoEm&&Date.now()-vistoEm>15000&&E){E=null;pintaCel()}},5000);acordado()}
-function escolhe(){$('cJogo').hidden=true;$('cEntrar').hidden=false;const n=(P?.nomes||[]).map((n,i)=>[n,i]).filter(x=>x[0]);$('cNomes').hidden=!n.length;$('cForm').hidden=!!n.length;if(!n.length&&P?.cod)$('cCod').value=P.cod;
- $('quem').innerHTML=n.map(([t,i])=>`<button data-i="${i}">${esc(t)}</button>`).join('');$('quem').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(P.i!==+b.dataset.i)P.marca={};P.i=+b.dataset.i;gravar('ngh-cel',P);entra()}}
-function entra(){$('cEntrar').hidden=true;$('cJogo').hidden=false;$('cAuto').checked=!!P.auto;canal?.para();
- canal=new Canal(P.cod,['estado'],(t,o)=>{if(!inteiro(o.r,1,60)||!Array.isArray(o.d)||!Array.isArray(o.w)||!Number.isFinite(o.h))return;if(E&&(o.h<E.h))return;
-   o.d=o.d.filter(n=>inteiro(n,1,75));o.w=o.w.filter(w=>Array.isArray(w)&&w.every(Number.isInteger));o.c=Array.isArray(o.c)?o.c:[];const novo=!E||o.q!==E.q||o.r!==E.r;E=o;vistoEm=Date.now();if(novo)chegou()},()=>canal?.manda('oi',{i:P.i}));
- canal.manda('oi',{i:P.i});pintaCel()}
-const nomeP=i=>P.nomes[i]||'Cartela '+(i+1);
-function chegou(){if(E.r!==P.r){P.r=E.r;$('gritei').hidden=true}const t=new Set(E.d),k=P.r;P.marca[k]=(P.marca[k]||[]).filter(n=>t.has(n));gravar('ngh-cel',P);
+let P,E=null,vistoEm=0,ultW='',gritou='',pedido=null;
+const meuId=(()=>{let v=ler('ngh-id','');if(!/^[a-z0-9]{8,12}$/.test(v)){v=Array.from({length:10},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[sorte(36)]).join('');gravar('ngh-id',v)}return v})();
+const guardaP=()=>gravar('ngh-cel',P);
+function celular(h){$('cel').hidden=false;const m=/^#j-([A-Z2-9]{4}[NH])(?:-|$)/.exec(h||'');P=ler('ngh-cel',null);if(P?.v!==2)P=null;
+ if(m&&P?.cod!==m[1])P={v:2,cod:m[1],nome:'',i:null,r:1,marca:{},auto:false};
+ $('cForm').onsubmit=e=>{e.preventDefault();pede()};$('cSouEu').onclick=()=>pede(true);
+ $('cVolta').onclick=()=>{clearInterval(pedido?.t);pedido=null;mostraCartela()};
+ $('cSem').onsubmit=e=>{e.preventDefault();const n=Math.round(+$('cNum').value);if(!inteiro(n,1,MAX)){$('cErro').textContent='O número da cartela vai de 1 a 20.';return}clearInterval(pedido?.t);pedido=null;Object.assign(P,{i:n-1,nome:limpo($('cQuem').value),manual:true,marca:{}});guardaP();mostraCartela()};
+ $('cTroca').onclick=()=>pedeNome('');
+ $('rMenos').onclick=()=>{P.r=Math.max(1,P.r-1);guardaP();pintaCel()};$('rMais').onclick=()=>{P.r=Math.min(40,P.r+1);guardaP();pintaCel()};
+ $('cAuto').onchange=e=>{P.auto=e.target.checked;guardaP();pintaCel()};$('cBingo').onclick=gritar;$('gritoF').onclick=()=>$('gritei').hidden=true;
+ setInterval(()=>{if(P?.i!=null)canal?.manda('oi',{id:meuId});if(vistoEm&&Date.now()-vistoEm>15000&&E){E=null;if(P.i!=null&&$('cEntrar').hidden)pintaCel()}},5000);acordado();
+ if(P?.cod)conecta();P?.cod&&P.i!=null?mostraCartela():pedeNome('',!m)}
+/* tela do nome */
+function pedeNome(aviso,comCod){$('cJogo').hidden=true;$('cEntrar').hidden=false;$('lCod').hidden=!comCod;if(comCod&&P?.cod)$('cCod').value=P.cod;$('cQuem').value=P?.nome||ler('ngh-nome','');$('cErro').textContent=aviso;$('cSem').hidden=true;$('cSouEu').hidden=true;$('cVolta').hidden=P?.i==null;espera(false);
+ $('cVai').textContent=P?.i!=null?'Salvar nome':'Entrar no bingo'}
+const espera=on=>{$('cVai').disabled=on;$('cQuem').readOnly=on};
+function pede(troca){const n=limpo($('cQuem').value);if(!$('lCod').hidden){const c=$('cCod').value.trim().toUpperCase();if(!/^[A-Z2-9]{4}[NH]$/.test(c)){$('cErro').textContent='Confira o código: são 5 letras ou números, no telão.';return}if(P?.cod!==c){P={v:2,cod:c,nome:'',i:null,r:1,marca:{},auto:false};E=null;conecta()}}
+ if(!n){$('cErro').textContent='Coloque o seu nome para entrar.';$('cQuem').focus();return}
+ $('cSouEu').hidden=true;$('cErro').textContent='Entrando…';espera(true);clearInterval(pedido?.t);const manda=()=>canal?.manda('entrar',{id:meuId,nome:n,troca:!!troca});let k=0;
+ pedido={nome:n,t:setInterval(()=>{if(++k>6){falhou('O telão não respondeu. Veja se ele está aberto e se o celular tem internet, e tente de novo.');$('cSem').hidden=P.i!=null;return}manda()},2000)};manda()}
+function falhou(t){clearInterval(pedido?.t);pedido=null;espera(false);$('cErro').textContent=t}
+function conecta(){canal?.para();canal=new Canal(P.cod,['estado','resp'],(t,o)=>{
+  if(t==='resp'){if(o.id!==meuId||!pedido)return;const n=pedido.nome;falhou({repetido:`Já tem ${n} na festa. Coloque um sobrenome ou apelido.`,cheio:'As 20 cartelas já têm dono.',fim:'O bingo já terminou. Feliz Natal!'}[o.e]||'Não deu para entrar. Tente de novo.');$('cSouEu').hidden=o.e!=='repetido'||P.i!=null;return}
+  if(!inteiro(o.r,1,60)||!Array.isArray(o.d)||!Array.isArray(o.w)||!Array.isArray(o.n)||!Number.isFinite(o.h)||(E&&o.h<E.h))return;
+  if(typeof o.m==='string'&&/^[A-Z2-9]{4}[NH]$/.test(o.m)){E=null;P.cod=o.m;P.marca={};P.r=1;if(o.z){P.i=null;P.manual=false}guardaP();conecta();o.z?pedeNome('Começou um bingo novo. Confirme seu nome para entrar.'):P.i!=null&&$('cEntrar').hidden&&pintaCel();return}
+  o.d=o.d.filter(n=>inteiro(n,1,75));o.w=o.w.filter(w=>Array.isArray(w)&&w.every(Number.isInteger));o.c=Array.isArray(o.c)?o.c:[];o.n=o.n.filter(x=>Array.isArray(x)&&inteiro(x[0],0,MAX-1)&&typeof x[1]==='string');
+  const novo=!E||o.q!==E.q||o.r!==E.r;E=o;vistoEm=Date.now();const eu=o.n.find(x=>x[2]===meuId);
+  if(eu){const mudou=P.i!==eu[0],volta=P.i==null&&!pedido;if(mudou)P.marca={};P.i=eu[0];P.manual=false;if(!pedido||eu[1]===pedido.nome){P.nome=eu[1];if(pedido){clearInterval(pedido.t);pedido=null;gravar('ngh-nome',P.nome);guardaP();mostraCartela();chegou();return}}guardaP();if(volta)mostraCartela();if($('cEntrar').hidden&&(novo||mudou))chegou()}
+  else if(P.i!=null&&!P.manual&&!pedido){P.i=null;guardaP();pedeNome('Seu nome não está mais no telão. Entre de novo.')}
+  else if(P.manual&&novo)chegou()},
+ ()=>{if(pedido)canal?.manda('entrar',{id:meuId,nome:pedido.nome});else if(P.i!=null)canal?.manda('oi',{id:meuId})})}
+function mostraCartela(){$('cEntrar').hidden=true;$('cJogo').hidden=false;$('cAuto').checked=!!P.auto;canal?.manda('oi',{id:meuId});pintaCel()}
+const nomeP=i=>E?.n.find(x=>x[0]===i)?.[1]||(i===P.i&&P.nome)||'Cartela '+(i+1);
+function chegou(){if(E.r!==P.r){P.r=E.r;$('gritei').hidden=true}const t=new Set(E.d),k=P.r;P.marca[k]=(P.marca[k]||[]).filter(n=>t.has(n));guardaP();
  if(E.f==='suspense'&&E.c.includes(P.i)&&gritou!=='v'+E.q){gritou='v'+E.q;navigator.vibrate?.([200,80,200,80,400])}
  const w=E.w.at(-1),s=w?w.join():'';if(E.f==='ganhou'&&s!==ultW&&w[2]===P.i){$('gritei').hidden=true;festa(90,4500);navigator.vibrate?.([80,40,80,40,300])}ultW=s;pintaCel()}
 function marcas(){const g=cartela(P.cod,P.i,P.r);return new Set(E&&P.auto?g.filter(n=>n&&E.d.includes(n)):P.marca[P.r]||[])}
-function pintaCel(){const m=modoDe(P.cod),A=MODOS[m],g=cartela(P.cod,P.i,P.r),t=marcas(),jaR=!!E?.w.some(w=>w[2]===P.i&&w[0]===E.r),eu=E?E.w.filter(w=>w[2]===P.i).reduce((a,w)=>a+w[3],0):0;
- $('cNome').textContent=nomeP(P.i);$('cSub').textContent=[P.nomes[P.i]?`Cartela ${P.i+1}`:'',E?`${P.nomes[P.i]?'rodada':'Rodada'} ${E.r} de ${E.R}`:''].filter(Boolean).join(', ');$('passo').hidden=!!E;$('rTxt').textContent='Rodada '+P.r;$('opAuto').hidden=!E;
+function pintaCel(){const m=modoDe(P.cod),A=MODOS[m],g=cartela(P.cod,P.i,P.r),t=marcas(),fora=!!E&&E.f!=='sala'&&(E.n.find(x=>x[0]===P.i)?.[3]||1)>E.r,jaR=!!E?.w.some(w=>w[2]===P.i&&w[0]===E.r),eu=E?E.w.filter(w=>w[2]===P.i).reduce((a,w)=>a+w[3],0):0;
+ $('cNome').textContent=nomeP(P.i);$('cSub').textContent=[P.nome?`Cartela ${P.i+1}`:'',E&&E.f!=='sala'?`${P.nome?'rodada':'Rodada'} ${E.r} de ${E.R}`:''].filter(Boolean).join(', ');$('passo').hidden=!!E;$('rTxt').textContent='Rodada '+P.r;$('opAuto').hidden=!E;
  const u=E?.d.at(-1);let tt,tx;
  if(!E){tt='Siga pelo telão';tx='Sem ligação com o telão agora. A cartela vale igual: confira a rodada, marque os números e feche uma linha ou diagonal.'}
  else if(E.f==='sala'){tt='Tudo pronto';tx='O bingo já vai começar. Fique de olho no telão.'}
  else if(E.f==='fim'){tt='Feliz Natal!';tx=eu?`Você levou ${eu} ${eu>1?'presentes':'presente'}.`:'Obrigado por jogar.'}
+ else if(fora){tt='Você entra na próxima rodada';tx='Esta já tinha começado quando você chegou.'}
  else if(E.f==='suspense'&&E.c.includes(P.i)){tt='É você! Grita bingo!';tx='Aperte o botão aqui embaixo também.'}
  else if(E.f==='suspense'){tt='Alguém bateu!';tx='Quem será?'}
  else if(E.f==='ganhou'||E.f==='fimrodada'){const w=E.w.at(-1);tt=w?(w[2]===P.i?'Você ganhou!':nomeP(w[2])+' ganhou'):'';tx=E.f==='fimrodada'?'A próxima cartela chega sozinha.':'Já já tem mais.'}
@@ -2808,11 +2854,11 @@ function pintaCel(){const m=modoDe(P.cod),A=MODOS[m],g=cartela(P.cod,P.i,P.r),t=
  c.innerHTML=A.letras.map((l,k)=>`<div class="cab x${corCol(m,k)}">${l}</div>`).join('')+g.map((n,x)=>n?`<button data-n="${n}" class="k${cor(m,n)} ${t.has(n)?'m':''}" aria-pressed="${t.has(n)}">${n}</button>`:`<button class="k0 m" disabled style="opacity:1" aria-label="Casa livre">★</button>`).join('');
  c.onclick=e=>{const b=e.target.closest('button[data-n]');if(!b||(E&&P.auto))return;const n=+b.dataset.n,l=P.marca[P.r]||=[];
   if(l.includes(n))P.marca[P.r]=l.filter(v=>v!==n);else if(E&&!E.d.includes(n)){b.classList.remove('nao');void b.offsetWidth;b.classList.add('nao');$('msg').textContent=`O ${n} ainda não saiu`;return}else l.push(n);
-  gravar('ngh-cel',P);pintaCel();c.querySelector(`[data-n="${n}"]`)?.focus({preventScroll:true})};
- const q=falta(g,t,E?.k).f;$('msg').textContent=q.length===0?'Fechou! Grita bingo!':q.length===1?`Na boa! Falta só o ${q[0]}`:'';$('cBingo').classList.toggle('vai',!q.length)}
+  guardaP();pintaCel();c.querySelector(`[data-n="${n}"]`)?.focus({preventScroll:true})};
+ const q=falta(g,t,E?.k).f;$('msg').textContent=q.length===0?'Fechou! Grita bingo!':q.length===1?`Na boa! Falta só o ${q[0]}`:'';$('cBingo').classList.toggle('vai',!q.length&&!fora);if(fora)$('msg').textContent=''}
 function gritar(){const q=falta(cartela(P.cod,P.i,P.r),marcas(),E?.k).f;
  if(q.length){$('msg').textContent=q.length>6?`Calma! Faltam ${q.length} números`:`Calma! Falta ${lista(q)}`;return}
- $('gritoP').textContent=`${P.nomes[P.i]?P.nomes[P.i]+', cartela':'Cartela'} ${P.i+1}, rodada ${P.r}`;$('gritei').hidden=false;navigator.vibrate?.(300);canal?.manda('bingo',{i:P.i,r:P.r})}
+ $('gritoP').textContent=`${P.nome?P.nome+', cartela':'Cartela'} ${P.i+1}, rodada ${P.r}`;$('gritei').hidden=false;navigator.vibrate?.(300);canal?.manda('bingo',{id:meuId,r:P.r})}
 
 /* ================= ENTRADA ================= */
 document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
