@@ -2750,7 +2750,7 @@ function pintaAjustes(){const sala=S.fase==='sala';$('aModo').value=modoDe(S.cod
 function pintaNomes(){$('nomes').innerHTML=S.nomes.map((n,i)=>`<label><span>${i+1}</span><input id="n${i}" value="${esc(n)}" maxlength="22" autocomplete="off" placeholder="vazia" aria-label="Nome da cartela ${i+1}"></label>`).join('')}
 function pintaTempo(){const m=Math.round(S.rod*(M().bolas*S.seg+120)/60),g=S.rod*2,j=jogando().length;$('tempo').textContent=`${S.rod} rodadas entregam ${g} presentes para ${j} pessoas. A ${S.seg} segundos por bola, dá cerca de ${m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')}, com 2 minutos de pausa por rodada.${S.rodAuto?' O número de rodadas acompanha o de pessoas.':''}`}
 function certeza(t,p,b,f){$('ceT').textContent=t;$('ceP').textContent=p;$('ceSim').textContent=b;$('ceSim').onclick=()=>{$('certeza').close();f()};$('certeza').showModal()}
-function telao(d){S=d?.S?.v===1?d.S:ler('ngh-telao',null);S=S?.v===1?atualiza(S):novo();if(S.fase==='empate')S.fase='suspense';
+function telao(d){S=d?.S?.v===1?d.S:ler('ngh-telao',null);S=S?.v===1?atualiza(S):novo();if(S.fase==='empate')S.fase='suspense';gravar('ngh-telao',S);
  $('telao').hidden=false;abrirCanal();pinta();if(S.fase==='suspense')abreSuspense();if(S.fase==='ganhou')anuncia();
  setInterval(transmitir,4000);
  $('comecar').onclick=()=>{audio();if(jogando().length<2){$('ajustes').showModal();return}S.fase='jogo';salvar();pinta();falar('Feliz Natal! Valendo a rodada 1.')};
