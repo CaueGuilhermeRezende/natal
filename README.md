@@ -19,7 +19,7 @@ Você roda a sua roda de bingo, digita o número (ou clica nele no quadro) e a T
 A TV mostra o QR code, cada pessoa coloca o nome e joga no próprio celular. O telão anuncia sozinho quem bateu.
 
 ## Regras
-2 vencedores por rodada, linha ou diagonal, pedra maior no empate.
+3 vencedores por rodada, linha ou diagonal, pedra maior no empate.
 
 Tudo está em `index.html`; `sw.js` guarda o site para abrir sem internet. As frases dos números ficam na lista `FALAS`.
 Os nomes dos convidados não ficam neste repositório.
