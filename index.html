@@ -106,6 +106,7 @@ dialog h2{font:800 32px/1.05 var(--marca)}
 .agito .luz{animation:agito .5s steps(1) infinite}.agito .luz:nth-child(even){animation-delay:.25s}
 @keyframes agito{0%,49%{background:var(--c);color:#1d0d08;box-shadow:0 0 calc(var(--u)*1.4) var(--c)}50%,100%{background:#04150f;box-shadow:none;color:#a3c2b2}}
 .hoho .varal{height:calc(var(--u)*9)}.hoho .luz{width:calc(var(--u)*5);height:calc(var(--u)*5.5);margin-left:calc(var(--u)*-2.5);font-size:calc(var(--u)*2.8)}.hoho .varal>b{font-size:calc(var(--u)*3);font-family:var(--marca)}
+.atalhos{display:grid;gap:calc(var(--u)*.6);margin:0 auto;align-self:center}.atalhos button{font-size:max(14px,calc(var(--u)*1.2));white-space:nowrap;background:#0b3a2ae0}.atalhos button:hover{background:#1c6148}
 .rodada small{display:block;font:800 calc(var(--u)*1.75)/1 var(--texto);color:var(--ouro);margin-top:calc(var(--u)*.7)}
 .valendo{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr)) minmax(0,1.25fr);gap:calc(var(--u)*1)}
 .pres{position:relative;border-radius:calc(var(--u)*.7);padding:calc(var(--u)*.8) calc(var(--u)*.6) calc(var(--u)*.8) calc(var(--u)*3);background:linear-gradient(90deg,#0000 calc(var(--u)*1.1),var(--fx) 0 calc(var(--u)*2.2),#0000 0),var(--bg);line-height:1.15}
@@ -153,7 +154,7 @@ input[type=range]{accent-color:var(--ouro);width:min(140px,30vw);height:44px}
  .telao{--u:1.5vw;grid-template-columns:minmax(0,1fr);padding:0 3vw 20px;row-gap:18px}
  .emjogo{grid-template-rows:none;align-content:start;padding-top:12px}.palco{display:contents}.cabeca{order:-1}.globo{order:0}.varais{order:1}.valendo{order:2}.mesa{order:3;position:sticky;bottom:0;background:#04180ff2;margin:0 -3vw;padding:10px 3vw}.fio{flex:none;height:14px;min-height:14px}.bolona{--d:min(44vw,270px)}.fala{font-size:30px;min-height:1.1em}
  .ultimas .bola{--d:56px}.ultimas .bola:first-child{--d:66px}.ultimas{gap:12px;min-height:76px}.cabeca .logo{width:56vw}.rodada{font-size:18px}.rodada b{font-size:56px}
- .valendo{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}.rodada small{font-size:16px}.boa{grid-column:1/-1}.mesa .vai{margin-left:0}.pres{padding:10px 12px 10px 42px;background:linear-gradient(90deg,#0000 14px,var(--fx) 0 26px,#0000 0),var(--bg)}
+ .valendo{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}.rodada small{font-size:16px}.cabeca{flex-wrap:wrap}.atalhos{order:3;width:100%;grid-template-columns:1fr 1fr}.boa{grid-column:1/-1}.mesa .vai{margin-left:0}.pres{padding:10px 12px 10px 42px;background:linear-gradient(90deg,#0000 14px,var(--fx) 0 26px,#0000 0),var(--bg)}
  .sala{grid-template-columns:minmax(0,1fr)}.convite #convQr{display:grid;gap:calc(var(--u)*1.4);justify-items:center;width:100%}
 .convite h2{font-size:28px}.qr{width:min(320px,80vw);padding:14px}.anuncio{--u:1.7vw}
 }
@@ -165,7 +166,7 @@ input[type=range]{accent-color:var(--ouro);width:min(140px,30vw);height:44px}
       <div><div data-logo></div><div class="turma" id="turma"></div></div>
       <div class="convite">
         <div id="convQr"></div>
-        <div class="linha"><button class="forte" id="comecar">Começar o bingo</button><button data-abre="ajustes">Ajustes</button><button class="tc">Tela cheia</button></div>
+        <div class="linha"><button class="forte" id="comecar">Começar o bingo</button><button data-abre="ajustes">Ajustes</button><button class="tc">Tela cheia</button><button class="outra">Voltar ao menu</button></div>
         <p class="cod" id="faltaGente"></p>
       </div>
     </section>
@@ -179,7 +180,7 @@ input[type=range]{accent-color:var(--ouro);width:min(140px,30vw);height:44px}
       <div class="ultimas" id="ultimas"></div>
     </section>
     <section class="palco">
-      <header class="cabeca"><div data-logo></div><p class="rodada" id="rodada"></p></header>
+      <header class="cabeca"><div data-logo></div><div class="atalhos"><button class="outra">Voltar ao menu</button><button class="reini">Reiniciar rodada</button></div><p class="rodada" id="rodada"></p></header>
       <div id="varais" class="varais"></div>
       <div class="valendo" id="valendo"></div>
     </section>
@@ -226,7 +227,7 @@ dialog h3{font-size:20px;margin-top:22px}
   <div class="nomes" id="nomes"></div>
   <h3>Endereço do site</h3>
   <div class="campos"><label>Link que vai no QR code<input id="aSite" type="url" placeholder="https://seu-usuario.github.io/natal"></label></div>
-  <div class="pe"><button id="imprimir">Imprimir cartelas de papel</button><button id="refazer">Refazer esta rodada</button><button id="zerar">Começar tudo de novo</button><button class="outra">Trocar de versão</button></div>
+  <div class="pe"><button id="imprimir">Imprimir cartelas de papel</button><button id="refazer">Reiniciar rodada</button><button id="zerar">Começar tudo de novo</button><button class="outra">Voltar ao menu</button></div>
   <p class="dica" style="margin-top:14px">Teclado: espaço sorteia e avança, A liga o automático, F abre em tela cheia.</p>
 </dialog>
 <dialog id="placar" aria-labelledby="plT"><div class="topo"><h2 id="plT">Placar</h2><button data-fecha>Fechar</button></div><div id="placarC"></div></dialog>
@@ -273,7 +274,7 @@ dialog h3{font-size:20px;margin-top:22px}
       <div><div data-logo></div><p class="lema">Cartela na mão, olho na TV</p></div>
       <div class="convite">
         <canvas class="mostra" id="vMostra" role="img" aria-label="Globo de bingo girando"></canvas>
-        <div class="linha"><button class="forte" id="vComecar">Começar o bingo</button><button class="vAj">Ajustes</button><button class="vImp">Imprimir cartelas</button><button class="tc">Tela cheia</button></div>
+        <div class="linha"><button class="forte" id="vComecar">Começar o bingo</button><button class="vAj">Ajustes</button><button class="vImp">Imprimir cartelas</button><button class="tc">Tela cheia</button><button class="outra">Voltar ao menu</button></div>
       </div>
     </section>
   </div>
@@ -286,7 +287,7 @@ dialog h3{font-size:20px;margin-top:22px}
       <div class="ultimas" id="vUlt"></div>
     </section>
     <section class="palco">
-      <header class="cabeca"><div data-logo></div><p class="rodada" id="vRod"></p></header>
+      <header class="cabeca"><div data-logo></div><div class="atalhos"><button class="outra">Voltar ao menu</button><button class="reini">Reiniciar rodada</button></div><p class="rodada" id="vRod"></p></header>
       <div id="vVarais" class="varais"></div>
       <div class="valendo" id="vVal"></div>
     </section>
@@ -313,7 +314,7 @@ dialog h3{font-size:20px;margin-top:22px}
     <label class="caixa"><input type="checkbox" class="anim">Animações</label>
   </div>
   <p class="tempo" id="vaTempo"></p>
-  <div class="pe"><button class="vImp">Imprimir cartelas</button><button id="vaRef">Refazer esta rodada</button><button id="vaZera">Começar tudo de novo</button><button class="outra">Trocar de versão</button></div>
+  <div class="pe"><button class="vImp">Imprimir cartelas</button><button id="vaRef">Reiniciar rodada</button><button id="vaZera">Começar tudo de novo</button><button class="outra">Voltar ao menu</button></div>
   <p class="dica" id="vaDica" style="margin-top:14px">Teclado: espaço roda o globo, N avisa que alguém está na boa, B confere o bingo, A liga o automático, F abre em tela cheia.</p>
 </dialog>
 
@@ -358,6 +359,7 @@ dialog h3{font-size:20px;margin-top:22px}
       <button class="forte" id="cVai">Entrar no bingo</button>
       <button type="button" id="cSouEu" hidden>Sou eu mesmo, troquei de celular</button>
       <button type="button" id="cVolta" hidden>Voltar para a cartela</button>
+      <button type="button" class="outra">Voltar ao menu</button>
     </form>
     <form id="cSem" hidden>
       <p>Sem ligação dá para jogar também. Peça ao dono da casa para digitar seu nome em Ajustes e use o número da cartela que aparecer lá.</p>
@@ -2968,7 +2970,7 @@ function telao(d){S=d?.S?.v===1?d.S:ler('ngh-telao',null);S=S?.v===1?atualiza(S)
  $('aModo').onchange=e=>{trocaCodigo(S.cod.slice(0,-1)+MODOS[e.target.value].sufixo);muda()};$('aCol').onchange=e=>{S.col=e.target.value==='1';muda()};$('aLim').onchange=e=>{S.lim=+e.target.value;muda()};
  $('aRod').onchange=e=>{S.pres=Math.max(S.w.length,1,Math.min(120,Math.round(+e.target.value)||32));S.rodAuto=S.pres===jogando().length*2;e.target.value=S.pres;muda()};$('aVoz').onchange=e=>{S.voz=e.target.checked;muda()};$('aSom').onchange=e=>{S.som=e.target.checked;audio();muda()};
  $('aSite').onchange=e=>{S.site=e.target.value.trim();muda()};$('nomes').oninput=e=>{const i=+e.target.id.slice(1),v=e.target.value,tinha=!!S.nomes[i].trim();S.nomes[i]=v;if(!v.trim()){S.ids[i]='';S.mao[i]=false;presentes.delete(i)}else{if(!tinha)S.desde[i]=comeca();S.mao[i]=!S.ids[i]}contaRodadas();$('aRod').value=S.pres;muda()};
- $('refazer').onclick=()=>certeza('Refazer a rodada '+S.r+'?','As bolas e os ganhadores desta rodada são apagados. As cartelas continuam as mesmas.','Refazer rodada',()=>{giro?.para();boaJa.clear();clearTimeout(suspense);clearTimeout(relogio);auto=false;S.w=S.w.filter(w=>w.r!==S.r);S.d=[];S.pz=0;S.fila=[];S.fase='jogo';$('anuncio').hidden=true;$('ajustes').close();salvar();pinta()});
+ $('refazer').onclick=()=>certeza('Reiniciar a rodada '+S.r+'?','As bolas e os ganhadores desta rodada são apagados. As cartelas continuam as mesmas.','Reiniciar rodada',()=>{giro?.para();boaJa.clear();clearTimeout(suspense);clearTimeout(relogio);auto=false;S.w=S.w.filter(w=>w.r!==S.r);S.d=[];S.pz=0;S.fila=[];S.fase='jogo';$('anuncio').hidden=true;$('ajustes').close();salvar();pinta()});
  $('zerar').onclick=()=>certeza('Começar tudo de novo?','O placar e os nomes de quem entrou pelo celular são apagados, e o código muda. Quem estiver com a cartela aberta só confirma o nome. Cartelas já impressas deixam de valer.','Começar de novo',()=>{giro?.para();boaJa.clear();clearTimeout(suspense);clearTimeout(relogio);auto=false;presentes.clear();S.nomes=S.nomes.map((n,i)=>S.mao[i]?n:'');S.ids.fill('');S.desde.fill(1);Object.assign(S,{fase:'sala',r:1,d:[],w:[],pz:0,fila:[]});contaRodadas();$('anuncio').hidden=true;$('ajustes').close();trocaCodigo(novoCod(modoDe(S.cod)),true);salvar();pinta()});
  $('imprimir').onclick=()=>{const A=M(),C=A.C,R=Math.max(MAX,S.rod);$('papel').innerHTML=jogando().map(i=>`<section class="folha cinco"><h2>${esc(nome(i))}, cartela ${i+1}</h2>${Array.from({length:R},(_,k)=>{const g=cartela(S.cod,i,k+1);return`<div class="${C===3?'g':''}"><h3>Rodada ${k+1}</h3><table><tr>${A.letras.map(l=>`<th>${l}</th>`).join('')}</tr>${Array.from({length:C},(_,r)=>`<tr>${g.slice(r*C,r*C+C).map(n=>`<td>${n||'★'}</td>`).join('')}</tr>`).join('')}</table></div>`}).join('')}</section>`).join('');print()};
  addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();if(e.repeat)return;S.fase==='sala'?$('comecar').click():acao()}else if(e.key==='a'||e.key==='A')S.fase!=='sala'&&$('auto').click();else if(e.key==='f'||e.key==='F')document.querySelector('.tc').click()});
@@ -3070,7 +3072,7 @@ function tv(d,mao){vMao=!!(mao||d?.T?.mao);vChave=vMao?'ngh-roda':'ngh-tv';T=d?.
  document.querySelectorAll('.vImp').forEach(b=>{b.hidden=emQuadro;b.onclick=()=>{imprimeBloco(Math.round(+$('vaQtd').value)||40);print()}});
  $('vaRod').onchange=e=>{T.pres=Math.max(T.w.length,1,Math.min(120,Math.round(+e.target.value)||32));e.target.value=T.pres;vSalva();vPinta();vTempo()};$('vaVoz').onchange=e=>{T.voz=e.target.checked;vSalva()};$('vaSom').onchange=e=>{T.som=e.target.checked;audio();vSalva()};
  const limpa=()=>{vGiro?.para();vGiro=null;clearTimeout(vRel);clearTimeout(vPrazo);vAuto=false;gotas=[];vT.hidden=true;$('aviso').hidden=true;$('vAjustes').close()};
- $('vaRef').onclick=()=>certeza('Refazer a rodada '+T.r+'?','As bolas e os ganhadores desta rodada são apagados.','Refazer rodada',()=>{limpa();T.w=T.w.filter(w=>w.r!==T.r);Object.assign(T,{d:[],pz:0,boa:0,fase:'jogo'});vSalva();vPinta()});
+ $('vaRef').onclick=()=>certeza('Reiniciar a rodada '+T.r+'?','As bolas e os ganhadores desta rodada são apagados.','Reiniciar rodada',()=>{limpa();T.w=T.w.filter(w=>w.r!==T.r);Object.assign(T,{d:[],pz:0,boa:0,fase:'jogo'});vSalva();vPinta()});
  $('vaZera').onclick=()=>certeza('Começar tudo de novo?','O placar e as bolas são apagados. As cartelas impressas continuam valendo.','Começar de novo',()=>{limpa();Object.assign(T,{fase:'sala',r:1,d:[],pz:0,w:[],boa:0});vSalva();vPinta()});
  addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range'&&e.target.id!=='vPoeN'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k===' '||k==='arrowright'&&e.target.type!=='range'){if(!vT.hidden)return;e.preventDefault();if(!e.repeat)vAcao()}else if(e.repeat)return;else if(k==='b'){e.preventDefault();vBingo()}else if(k==='n'){e.preventDefault();vNaBoa()}else if(vMao&&/^\d$/.test(k)&&T.fase==='jogo'&&vT.hidden&&e.target.id!=='vPoeN')$('vPoeN').focus();else if(k==='a'&&T.fase==='jogo'&&!vMao)$('vAuto').click();else if(k==='f')document.querySelector('.tc').click()});
  acordado()}
@@ -3149,6 +3151,7 @@ carregaVozes();try{speechSynthesis.addEventListener('voiceschanged',carregaVozes
 document.querySelectorAll('select.voz').forEach(c=>c.onchange=()=>{gravar('ngh-voz',c.value);document.querySelectorAll('select.voz').forEach(x=>x.value=c.value);diz(canta('natal',22))});
 document.querySelectorAll('.ouvir').forEach(b=>b.onclick=()=>diz(canta('natal',22)));
 document.querySelectorAll('.anim').forEach(c=>c.onchange=()=>animacoes(c.checked));
+document.querySelectorAll('.reini').forEach(b=>b.onclick=()=>$(b.closest('#tv')?'vaRef':'refazer').click());
 document.querySelectorAll('.outra').forEach(b=>b.onclick=()=>{saindo=true;try{history.replaceState(null,'',location.pathname+location.search)}catch{}location.reload()});
 /* guarda o site no computador para abrir mesmo sem internet */
 if(isSecureContext&&/^http/.test(location.protocol)&&!emQuadro)navigator.serviceWorker?.register('sw.js').catch(()=>{});
