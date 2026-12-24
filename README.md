@@ -1,6 +1,6 @@
 # Natal Guilherme's House
 
-Bingo de Natal com duas versões no mesmo site: https://caueguilhermerezende.github.io/natal/
+Bingo de Natal com três versões no mesmo site: https://caueguilhermerezende.github.io/natal/
 
 ## Cartela de papel
 Só a TV. O globo gira e solta a bola. Quem comanda usa:
@@ -11,6 +11,9 @@ Só a TV. O globo gira e solta a bola. Quem comanda usa:
 As cartelas para imprimir estão em `cartelas-bingo.pdf` e podem ser conferidas pelo número. Cartela comprada em loja também serve (75 números, B-I-N-G-O).
 
 Depois de aberto uma vez, funciona sem internet.
+
+## Roda de verdade
+Você roda a sua roda de bingo, digita o número (ou clica nele no quadro) e a TV faz a animação, a frase, o "na boa", o BINGO e a conferência. "Apagar última" corrige um número errado.
 
 ## Cartela no celular
 A TV mostra o QR code, cada pessoa coloca o nome e joga no próprio celular. O telão anuncia sozinho quem bateu.

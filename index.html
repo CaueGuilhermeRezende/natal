@@ -50,7 +50,7 @@ dialog h2{font:800 32px/1.05 var(--marca)}
 <style>
 #entrada{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:clamp(20px,4vh,44px);padding:24px 16px}
 #entrada .logo{width:min(900px,94vw)}
-.portas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;width:min(720px,100%)}
+.portas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;width:min(960px,100%)}
 .portas button{padding:18px 22px;border-radius:18px;text-align:left;line-height:1.2;font-size:24px}
 .portas .larga{grid-column:1/-1;font-size:20px}.portas small{display:block;font-size:16px;font-weight:500;margin-top:4px;opacity:.9}
 </style>
@@ -59,6 +59,7 @@ dialog h2{font:800 32px/1.05 var(--marca)}
   <div class="portas">
     <button class="forte" id="irTv">Cartela de papel<small>Só a TV. Ninguém precisa de celular nem de internet</small></button>
     <button class="forte" id="irTelao">Cartela no celular<small>A TV mostra o QR code e cada um joga no seu</small></button>
+    <button class="forte" id="irRoda">Roda de verdade<small>Você roda a sua, digita o número e a TV faz a festa</small></button>
     <button id="irCel" class="larga">Entrar com o meu celular<small>Para quem vai jogar na cartela do celular</small></button>
   </div>
 </main>
@@ -212,6 +213,8 @@ dialog h3{font-size:20px;margin-top:22px}
     <label>Como bate<select id="aCol"><option value="0">Linha ou diagonal</option><option value="1">Linha, diagonal ou coluna</option></select></label>
     <label>Limite por pessoa<select id="aLim"><option value="2">2 presentes</option><option value="3">3 presentes</option><option value="0">Sem limite</option></select></label>
     <label>Número de rodadas<input id="aRod" type="number" min="1" max="40" inputmode="numeric"></label>
+    <label>Voz do narrador<select class="voz"></select></label>
+    <label class="caixa"><button type="button" class="ouvir">Ouvir a voz</button></label>
     <label class="caixa"><input type="checkbox" id="aVoz">Falar os números em voz alta</label>
     <label class="caixa"><input type="checkbox" id="aSom">Sons e música</label>
     <label class="caixa"><input type="checkbox" class="anim">Animações</label>
@@ -235,6 +238,8 @@ dialog h3{font-size:20px;margin-top:22px}
 .lema{text-align:center;font:800 calc(var(--u)*2.9)/1.1 var(--marca);margin-top:calc(var(--u)*2.4);text-wrap:balance}
 .mesa #vBingo{font:800 max(22px,calc(var(--u)*2.5))/1 var(--texto);background:var(--ouro);color:#5a0c10;padding:.38em 1em}.mesa #vBingo:hover{background:#ffd77f}
 .mesa #vBoaB{background:#fff1d6;color:#5a0c10}.mesa #vBoaB:hover{background:#fff}
+#vPoeF{display:flex;align-items:center;gap:calc(var(--u)*.7)}#vPoeN{width:calc(var(--u)*5 + 34px);height:44px;min-height:44px;background:#fff;color:#1d1210;border:4px solid var(--ouro);border-radius:14px;text-align:center;font-weight:800;font-size:max(24px,calc(var(--u)*2.3));line-height:1;padding:4px}
+.roda .luz{cursor:pointer}.roda .luz:hover{outline:3px solid var(--ouro)}
 .boa .menos{min-height:32px;padding:0 .7em;margin-left:.6em;font-size:16px;vertical-align:middle}
 .tensao::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(var(--u)*9) #ff3346b0;animation:tensao 1.24s ease-in-out infinite}@keyframes tensao{0%,100%{opacity:.25}12%{opacity:1}30%{opacity:.4}42%{opacity:.9}}
 .cinco-bolas{display:flex;gap:calc(var(--u)*1.6);justify-content:center}
@@ -285,9 +290,10 @@ dialog h3{font-size:20px;margin-top:22px}
       <div class="valendo" id="vVal"></div>
     </section>
     <div class="mesa">
+      <form id="vPoeF" hidden><label for="vPoeN">Número que saiu</label><input id="vPoeN" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="?"><button class="forte">Colocar na TV</button><button type="button" id="vApaga">Apagar última</button></form>
       <button class="forte" id="vAcao">Rodar o globo</button>
       <button id="vAuto" aria-pressed="false">Automático</button>
-      <label>Ritmo <input type="range" id="vRitmo" min="4" max="20" step="1" aria-label="Segundos entre as bolas"><span id="vRitmoV"></span></label>
+      <label id="vRitmoL">Ritmo <input type="range" id="vRitmo" min="4" max="20" step="1" aria-label="Segundos entre as bolas"><span id="vRitmoV"></span></label>
       <button id="vBoaB">Na boa</button><button id="vBingo">BINGO!</button>
       <span class="vai"><button id="vPlacarB">Placar</button><button class="vAj">Ajustes</button><button class="tc">Tela cheia</button></span>
     </div>
@@ -299,13 +305,15 @@ dialog h3{font-size:20px;margin-top:22px}
   <div class="campos">
     <label>Número de rodadas<input id="vaRod" type="number" min="1" max="40" inputmode="numeric"></label>
     <label>Cartelas para imprimir<input id="vaQtd" type="number" min="4" max="200" step="4" inputmode="numeric" value="40"></label>
+    <label>Voz do narrador<select class="voz"></select></label>
+    <label class="caixa"><button type="button" class="ouvir">Ouvir a voz</button></label>
     <label class="caixa"><input type="checkbox" id="vaVoz">Falar os números em voz alta</label>
     <label class="caixa"><input type="checkbox" id="vaSom">Sons e música</label>
     <label class="caixa"><input type="checkbox" class="anim">Animações</label>
   </div>
   <p class="tempo" id="vaTempo"></p>
   <div class="pe"><button class="vImp">Imprimir cartelas</button><button id="vaRef">Refazer esta rodada</button><button id="vaZera">Começar tudo de novo</button><button class="outra">Trocar de versão</button></div>
-  <p class="dica" style="margin-top:14px">Teclado: espaço roda o globo, N avisa que alguém está na boa, B confere o bingo, A liga o automático, F abre em tela cheia.</p>
+  <p class="dica" id="vaDica" style="margin-top:14px">Teclado: espaço roda o globo, N avisa que alguém está na boa, B confere o bingo, A liga o automático, F abre em tela cheia.</p>
 </dialog>
 
 <!-- CELULAR -->
@@ -2743,7 +2751,15 @@ function sino(f,q=0,v=.16,d=1.1){if(!ac)return;const t=ac.currentTime+q;for(cons
 const NT={C:523,D:587,E:659,F:698,G:784};
 const jingle=()=>{let q=0;for(const[n,d]of[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5],['G',1],['G',1],['F',1],['D',1],['C',4]]){sino(NT[n],q,.17);sino(NT[n]/2,q,.07);q+=d*.24}};
 const rufo=()=>{for(let i=0;i<34;i++)sino(150+i*5,i*.11,.05+i*.002,.12)};
-function falar(t){if(!(T??S)?.voz||!self.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().find(v=>/^pt[-_]BR/i.test(v.lang));if(v)u.voice=v;u.rate=1;speechSynthesis.speak(u)}catch{}}
+/* narrador: escolhe sozinho a voz mais natural do navegador; dá para trocar em Ajustes */
+let vozes=[];const pontos=v=>(/^pt[-_]BR/i.test(v.lang)?8:0)+(/natural|neural|online/i.test(v.name)?4:/google/i.test(v.name)?2:0)+(/antonio|antônio/i.test(v.name)?1:0);
+const nomeVoz=v=>v.name.replace(/^Microsoft\s+/,'').replace(/\s+-\s+.*$/,'').replace(/\s*Online \(Natural\)/i,', voz natural').trim();
+function carregaVozes(){try{vozes=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)).sort((a,b)=>pontos(b)-pontos(a))}catch{vozes=[]}
+ const e=ler('ngh-voz','');document.querySelectorAll('select.voz').forEach(c=>{c.innerHTML=vozes.length?vozes.map(v=>`<option value="${esc(v.voiceURI)}">${esc(nomeVoz(v))}${/BR/i.test(v.lang)?'':' (Portugal)'}</option>`).join(''):'<option value="">Sem voz em português aqui</option>';if(vozes.some(v=>v.voiceURI===e))c.value=e})}
+const qualVoz=()=>{const e=ler('ngh-voz',''),v=vozes.find(v=>v.voiceURI===e)||vozes[0];return v&&!v.localService&&navigator.onLine===false?vozes.find(x=>x.localService)||v:v};
+function diz(t,v=qualVoz(),vez=0){if(!self.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(v)u.voice=v;u.rate=1.04;u.pitch=1.05;
+ u.onerror=e=>{if(!vez&&!/cancel|interrupt/.test(e.error)){const l=vozes.find(x=>x.localService&&x!==v);if(l)diz(t,l,1)}};self.__fala=u;speechSynthesis.speak(u)}catch{}}
+function falar(t){if((T??S)?.voz)diz(t)}
 
 /* barulhos do globo: cada batida de bola é um estalo curto */
 let ruido,ultEst=0;
@@ -2957,7 +2973,9 @@ async function acordado(){const p=async()=>{try{await navigator.wakeLock?.reques
 const CPAPEL='PAPELN';
 let vAuto=false,vRel,vGiro=null,vSl=[],vPrazo,vPara=null,vCart='';
 const vNovo=()=>({v:1,fase:'sala',rod:16,r:1,d:[],pz:0,w:[],boa:0,seg:9,voz:true,som:true});
-const vSalva=()=>gravar('ngh-tv',T),vT=$('vTela');
+/* "Roda de verdade" usa este mesmo telão, mas o número vem digitado e o jogo fica guardado à parte */
+let vChave='ngh-tv',vMao=false,vFila=0;
+const vSalva=()=>gravar(vChave,T),vT=$('vTela');
 const vSom=f=>T.som&&f();
 const vGente=()=>{const m=new Map();for(const w of T.w){const n=w.nome.trim();if(n){const k=normal(n);m.set(k,[m.get(k)?.[0]||n,(m.get(k)?.[1]||0)+1])}}return[...m.values()]};
 function vPinta(nova){const sala=T.fase==='sala';$('vSala').hidden=!sala;$('vJogo').hidden=sala;vPara?.();vPara=null;
@@ -2969,11 +2987,22 @@ function vPinta(nova){const sala=T.fase==='sala';$('vSala').hidden=!sala;$('vJog
  if($('vMenos'))$('vMenos').onclick=()=>{T.boa=Math.max(0,T.boa-1);vSalva();vPinta()};
  $('vJogo').classList.toggle('tensao',T.boa>0&&T.fase==='jogo');
  const f=T.fase,cheio=T.d.length>=75;$('vAcao').textContent=f==='fimrodada'?(T.r<T.rod?`Começar a rodada ${T.r+1}`:'Ver placar final'):fim?'Ver placar final':cheio?'Acabaram as pedras':'Rodar o globo';$('vAcao').disabled=f==='jogo'&&cheio;
- for(const b of['vBingo','vBoaB','vAuto'])$(b).disabled=f!=='jogo';$('vAuto').textContent=vAuto?'Pausar':'Automático';$('vAuto').setAttribute('aria-pressed',vAuto);$('vRitmo').value=T.seg;$('vRitmoV').textContent=T.seg+' s'}
-function vAgenda(ms){clearTimeout(vRel);if(vAuto&&T.fase==='jogo')vRel=setTimeout(vSortear,ms??Math.max(1200,T.seg*1000-GIRO))}
-function vSortear(){if(T.fase!=='jogo'||vGiro)return;clearTimeout(vRel);const t=new Set(T.d),R=[];for(let n=1;n<=75;n++)if(!t.has(n))R.push(n);if(!R.length){vAuto=false;vPinta();return}
+ for(const b of['vBingo','vBoaB','vAuto'])$(b).disabled=f!=='jogo';
+ if(vMao){$('vPoeF').hidden=f!=='jogo';$('vAcao').hidden=f==='jogo';$('vApaga').disabled=!T.d.length;vFoco()}
+ $('vAuto').textContent=vAuto?'Pausar':'Automático';$('vAuto').setAttribute('aria-pressed',vAuto);$('vRitmo').value=T.seg;$('vRitmoV').textContent=T.seg+' s'}
+function vAgenda(ms){clearTimeout(vRel);if(vAuto&&!vMao&&T.fase==='jogo')vRel=setTimeout(vSortear,ms??Math.max(1200,T.seg*1000-GIRO))}
+function vSortear(){if(vMao||T.fase!=='jogo'||vGiro)return;clearTimeout(vRel);const t=new Set(T.d),R=[];for(let n=1;n<=75;n++)if(!t.has(n))R.push(n);if(!R.length){vAuto=false;vPinta();return}
  const n=R[sorte(R.length)];vGiro=rodaGlobo($('vGlobo'),R,k=>cor('natal',k),n,T.boa?3200:GIRO,T.som);ultimas($('vUlt'),$('vUltR'),T.d,'natal',true);
- vGiro.fim.then(ok=>{vGiro=null;if(!ok||T.fase!=='jogo')return;T.d.push(n);vSalva();vPinta(n);const p=$('vPend');p.className='';void p.offsetWidth;p.className='pend';vSom(()=>sino([523,587,659,784,880][cor('natal',n)]));falar(canta('natal',n));vAgenda()})}
+ vGiro.fim.then(ok=>{vGiro=null;if(!ok||T.fase!=='jogo')return;vCaiu(n);vAgenda()})}
+function vCaiu(n){T.d.push(n);vSalva();vPinta(n);const p=$('vPend');p.className='';void p.offsetWidth;p.className='pend';vSom(()=>sino([523,587,659,784,880][cor('natal',n)]));falar(canta('natal',n))}
+const vFoco=()=>{if(vMao&&T.fase==='jogo'&&vT.hidden&&!document.querySelector('dialog[open]'))$('vPoeN').focus({preventScroll:true})};
+/* número digitado (ou clicado no quadro) */
+function vPoe(n){audio();const c=$('vPoeN');if(T.fase!=='jogo')return;const nega=(t,s)=>{vSom(()=>{grave(150,0,.5,.3);grave(120,.16,.5,.35)});aviso(t,s);c.select()};
+ if(!inteiro(n,1,75))return nega('Número de 1 a 75','Confira a pedra e digite de novo');if(T.d.includes(n))return nega(`O ${n} já saiu!`,'Confira a pedra e digite de novo');
+ c.value='';if(vGiro){vFila=n;return}const t=new Set(T.d),R=[];for(let k=1;k<=75;k++)if(!t.has(k))R.push(k);
+ vGiro=rodaGlobo($('vGlobo'),R,k=>cor('natal',k),n,1500,T.som);ultimas($('vUlt'),$('vUltR'),T.d,'natal',true);
+ vGiro.fim.then(ok=>{vGiro=null;if(!ok||T.fase!=='jogo'){vFila=0;return}vCaiu(n);if(vFila){const p=vFila;vFila=0;setTimeout(()=>vPoe(p),1200)}})}
+function vApagaUlt(){if(T.fase!=='jogo'||vGiro||!T.d.length)return;const n=T.d.pop();vSalva();vPinta();try{speechSynthesis.cancel()}catch{}aviso(`O ${n} foi apagado`,'Digite o número certo')}
 function vNaBoa(){if(T.fase!=='jogo')return;audio();T.boa++;vSalva();if(!vGiro)vPinta();else $('vJogo').classList.add('tensao');
  aviso('Tem gente na boa!',T.boa>1?`Já são ${T.boa}. Falta só uma pedra`:'Falta só uma pedra');vSom(coracao);falar(T.boa>1?`Atenção! Já são ${T.boa} na boa!`:'Atenção! Tem gente na boa!')}
 /* BINGO: festa, conferência, resultado */
@@ -3022,9 +3051,9 @@ const vSegueFim=()=>{T.fase='fim';T.d=[];vSalva();vPinta();festa(260,12000);vPla
 function vComeca(){audio();T.fase='jogo';vSalva();vPinta();falar('Feliz Natal! Valendo a rodada 1.')}
 function vPlacar(){const g=vGente().sort((a,b)=>b[1]-a[1]);$('plT').textContent=T.fase==='fim'?'Feliz Natal! Quem levou o quê':'Placar';
  $('placarC').innerHTML=T.w.length?(g.length?`<div class="pl">${g.map(([n,k])=>`<p><b>${esc(n)}</b><span>${k} ${k>1?'presentes':'presente'}</span></p>`).join('')}</div><h3>Por rodada</h3>`:'')+`<div class="pl">${[...new Set(T.w.map(w=>w.r))].map(r=>`<p><b>Rodada ${r}</b><span>${esc(T.w.filter(w=>w.r===r).map(w=>`${w.z+1}º ${w.nome||'sem nome'}`).join(', '))}</span></p>`).join('')}</div>`:'<p>Ninguém bateu ainda. O placar começa no primeiro bingo.</p>';if(!$('placar').open)$('placar').showModal()}
-function vTempo(){const m=Math.round(T.rod*(35*T.seg+120)/60);$('vaTempo').textContent=`${T.rod} rodadas entregam ${T.rod*2} presentes. A ${T.seg} segundos por bola, dá cerca de ${m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')}, com 2 minutos de pausa por rodada.`}
+function vTempo(){const m=Math.round(T.rod*(35*T.seg+120)/60);$('vaTempo').textContent=vMao?`${T.rod} rodadas entregam ${T.rod*2} presentes, 2 por rodada.`:`${T.rod} rodadas entregam ${T.rod*2} presentes. A ${T.seg} segundos por bola, dá cerca de ${m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')}, com 2 minutos de pausa por rodada.`}
 function imprimeBloco(q){q=Math.min(200,Math.max(4,Math.ceil(q/4)*4));let h='';for(let i=0;i<q;i+=4)h+=`<section class="bloco">${[0,1,2,3].map(k=>{const g=cartela(CPAPEL,i+k,0);return`<div class="bil"><p><b>Natal Guilherme's House</b><span>Cartela ${i+k+1}</span></p><table><tr>${[...'BINGO'].map(l=>`<th>${l}</th>`).join('')}</tr>${[0,1,2,3,4].map(l=>`<tr>${g.slice(l*5,l*5+5).map(n=>n?`<td>${n}</td>`:'<td class="l">★</td>').join('')}</tr>`).join('')}</table></div>`}).join('')}</section>`;$('papel').innerHTML=h}
-function tv(d){T=d?.T?.v===1?d.T:ler('ngh-tv',null);if(T?.v!==1)T=vNovo();vSalva();$('tv').hidden=false;vSl=[null,null,null,null,null];vPinta();if(T.fase==='conferir')vConfere();if(T.fase==='valeu')vValeu();
+function tv(d,mao){vMao=!!(mao||d?.T?.mao);vChave=vMao?'ngh-roda':'ngh-tv';T=d?.T?.v===1?d.T:ler(vChave,null);if(T?.v!==1)T=vNovo();T.mao=vMao;vSalva();$('tv').hidden=false;if(vMao){$('tv').classList.add('roda');$('vAuto').hidden=$('vRitmoL').hidden=true;document.querySelector('#tv .lema').textContent='Rode a sua roda e digite o número';$('vaDica').textContent='Digite o número e aperte Enter, ou clique nele no quadro. N avisa que alguém está na boa e B confere o bingo.';$('vPoeF').onsubmit=e=>{e.preventDefault();vPoe($('vPoeN').value.trim()?Math.round(+$('vPoeN').value):0)};$('vApaga').onclick=vApagaUlt;$('vVarais').onclick=e=>{const l=e.target.closest('.luz');if(l&&T.fase==='jogo')vPoe(+l.dataset.n)};$('vPoeN').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');document.querySelectorAll('#vAjustes,#placar,#certeza').forEach(d=>d.addEventListener('close',vFoco))}vSl=[null,null,null,null,null];vPinta();if(T.fase==='conferir')vConfere();if(T.fase==='valeu')vValeu();
  $('vComecar').onclick=vComeca;$('vAcao').onclick=vAcao;$('vBingo').onclick=vBingo;$('vBoaB').onclick=vNaBoa;$('vPlacarB').onclick=vPlacar;
  $('vAuto').onclick=()=>{audio();vAuto=!vAuto;$('vAuto').textContent=vAuto?'Pausar':'Automático';$('vAuto').setAttribute('aria-pressed',vAuto);vAuto?vGiro||vAgenda(300):clearTimeout(vRel)};
  $('vRitmo').oninput=e=>{T.seg=+e.target.value;$('vRitmoV').textContent=T.seg+' s';vSalva();if(!vGiro)vAgenda()};
@@ -3034,7 +3063,7 @@ function tv(d){T=d?.T?.v===1?d.T:ler('ngh-tv',null);if(T?.v!==1)T=vNovo();vSalva
  const limpa=()=>{vGiro?.para();vGiro=null;clearTimeout(vRel);clearTimeout(vPrazo);vAuto=false;gotas=[];vT.hidden=true;$('aviso').hidden=true;$('vAjustes').close()};
  $('vaRef').onclick=()=>certeza('Refazer a rodada '+T.r+'?','As bolas e os ganhadores desta rodada são apagados.','Refazer rodada',()=>{limpa();T.w=T.w.filter(w=>w.r!==T.r);Object.assign(T,{d:[],pz:0,boa:0,fase:'jogo'});vSalva();vPinta()});
  $('vaZera').onclick=()=>certeza('Começar tudo de novo?','O placar e as bolas são apagados. As cartelas impressas continuam valendo.','Começar de novo',()=>{limpa();Object.assign(T,{fase:'sala',r:1,d:[],pz:0,w:[],boa:0});vSalva();vPinta()});
- addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k===' '||k==='arrowright'&&e.target.type!=='range'){if(!vT.hidden)return;e.preventDefault();if(!e.repeat)vAcao()}else if(e.repeat)return;else if(k==='b')vBingo();else if(k==='n')vNaBoa();else if(k==='a'&&T.fase==='jogo')$('vAuto').click();else if(k==='f')document.querySelector('.tc').click()});
+ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range'&&e.target.id!=='vPoeN'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k===' '||k==='arrowright'&&e.target.type!=='range'){if(!vT.hidden)return;e.preventDefault();if(!e.repeat)vAcao()}else if(e.repeat)return;else if(k==='b'){e.preventDefault();vBingo()}else if(k==='n'){e.preventDefault();vNaBoa()}else if(vMao&&/^\d$/.test(k)&&T.fase==='jogo'&&vT.hidden&&e.target.id!=='vPoeN')$('vPoeN').focus();else if(k==='a'&&T.fase==='jogo'&&!vMao)$('vAuto').click();else if(k==='f')document.querySelector('.tc').click()});
  acordado()}
 
 /* ================= CELULAR ================= */
@@ -3101,12 +3130,15 @@ function gritar(){const q=falta(cartela(P.cod,P.i,P.r),marcas(),E?.k).f;
 /* ================= ENTRADA ================= */
 document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const some=()=>{for(const i of['entrada','telao','tv','cel'])$(i).hidden=true};
-function rota(d){some();const h=location.hash;if(d?.T||!d?.S&&h==='#tv')tv(d);else if(d?.S||h==='#telao')telao(d);else if(h.startsWith('#j-')||h==='#cartela')celular(h);else $('entrada').hidden=false}
-const vai=h=>{try{history.replaceState(null,'',h)}catch{}some();h==='#tv'?tv():h==='#telao'?telao():celular(h)};
-$('irTv').onclick=()=>vai('#tv');$('irTelao').onclick=()=>vai('#telao');$('irCel').onclick=()=>vai('#cartela');
+function rota(d){some();const h=location.hash;if(d?.T||!d?.S&&(h==='#tv'||h==='#roda'))tv(d,h==='#roda');else if(d?.S||h==='#telao')telao(d);else if(h.startsWith('#j-')||h==='#cartela')celular(h);else $('entrada').hidden=false}
+const vai=h=>{try{history.replaceState(null,'',h)}catch{}some();h==='#tv'?tv():h==='#roda'?tv(null,true):h==='#telao'?telao():celular(h)};
+$('irTv').onclick=()=>vai('#tv');$('irRoda').onclick=()=>vai('#roda');$('irTelao').onclick=()=>vai('#telao');$('irCel').onclick=()=>vai('#cartela');
 addEventListener('hashchange',()=>emQuadro||location.reload());
 document.querySelectorAll('.tc').forEach(b=>b.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{}));
 let saindo=false;
+carregaVozes();try{speechSynthesis.addEventListener('voiceschanged',carregaVozes)}catch{}
+document.querySelectorAll('select.voz').forEach(c=>c.onchange=()=>{gravar('ngh-voz',c.value);document.querySelectorAll('select.voz').forEach(x=>x.value=c.value);diz(canta('natal',22))});
+document.querySelectorAll('.ouvir').forEach(b=>b.onclick=()=>diz(canta('natal',22)));
 document.querySelectorAll('.anim').forEach(c=>c.onchange=()=>animacoes(c.checked));
 document.querySelectorAll('.outra').forEach(b=>b.onclick=()=>{saindo=true;try{history.replaceState(null,'',location.pathname+location.search)}catch{}location.reload()});
 /* guarda o site no computador para abrir mesmo sem internet */
